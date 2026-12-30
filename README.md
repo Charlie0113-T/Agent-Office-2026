@@ -1,44 +1,46 @@
+
 # Agent Office 2026 — Multi-Agent Framework
 
-开源快照：**多 Agent 协作框架**（注册表、基类、编排、合规审查、工作流与工具接口）。
+Open-source snapshot of a **multi-agent collaboration framework**: agent registry, base class, orchestration, compliance review, workflows, and tool interfaces.
 
-本仓库**不包含**：研究档案、前端、部署配置、运维手册、演示业务数据或生产密钥。
+This repository does **not** include research archives, the frontend, deployment configs, operations manuals, demo business data, or production secrets.
 
-## 目录结构
+## Layout
 
 ```
 backend/
-  agents/          # BaseAgent、注册表、各专职 Agent 实现
-  prompts/         # 系统提示与版本化注册
-  schemas/         # TaskRun、内容/审批等契约
+  agents/          # BaseAgent, registry, and specialized agent implementations
+  prompts/         # System prompts and versioned registry
+  schemas/         # TaskRun and content/approval contracts
   compliance/      # ComplianceGuard
-  workflows/       # 多 Agent 工作流引擎
-  services/tools/  # fetch_analysis_source、web_search 等
-  tools/           # 外部搜索等集成
-  config.py        # 环境变量配置（无真实密钥）
-shared_core/       # 上游数据适配层与共享模型
-config.py          # 本地 smoke 用最小配置
-scripts/run_local_agents.py  # 本地试跑（需 LLM API Key）
+  workflows/       # Multi-agent workflow engine
+  services/tools/  # fetch_analysis_source, web_search, and related tools
+  tools/           # External search integrations
+  config.py        # Environment-based settings (no real secrets)
+shared_core/       # Upstream data adapters and shared models
+config.py          # Minimal local smoke-test settings
+scripts/run_local_agents.py  # Local run entry point (requires an LLM API key)
 ```
 
-## 快速开始
+## Quick start
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env   # 填入 QWEN_API_KEY 或兼容 OpenAI API
+cp .env.example .env   # set QWEN_API_KEY or another OpenAI-compatible key
 
 export PYTHONPATH="$(pwd)/backend:$(pwd)"
 python scripts/run_local_agents.py
 ```
 
-## 扩展新 Agent
+## Add a new agent
 
-1. 在 `backend/agents/` 新建模块，继承 `BaseAgent`，设置 `agent_id` / `display_name`
-2. 在 `backend/prompts/__init__.py` 的 `DEFAULT_PROMPTS` 注册 system 提示
-3. 模块末尾 `register_agent(YourAgent())`
-4. 在编排逻辑或 `Workflow` 中引用 `get_agent("your_agent_id")`
+1. Create a module under `backend/agents/`, inherit from `BaseAgent`, and set `agent_id` / `display_name`.
+2. Register the system prompt in `DEFAULT_PROMPTS` inside `backend/prompts/__init__.py`.
+3. Call `register_agent(YourAgent())` at the end of the module.
+4. Reference the agent from orchestration logic or a `Workflow` with `get_agent("your_agent_id")`.
 
 ## License
 
-MIT — 见 [LICENSE](LICENSE)。
+Apache 2.0 — see [LICENSE](LICENSE).
+```
